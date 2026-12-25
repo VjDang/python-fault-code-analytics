@@ -31,7 +31,7 @@ ax2 = ax.twinx()
 ax2.plot(pareto.index, pareto.cum_cost_share_pct, color="#dc2626", marker="o")
 ax2.set_ylabel("Cumulative % of cost")
 ax.set_title("Pareto: warranty cost by DTC (synthetic data)")
-fig.tight_layout(); fig.savefig("output/pareto_cost.png"); plt.close(fig)
+fig.tight_layout(); fig.savefig("output/pareto_cost.png"); fig.savefig("output/pareto_cost.svg"); plt.close(fig)
 top3 = pareto.index[:3].tolist()
 findings.append(f"Top 3 DTCs by cost {top3} = {pareto.cum_cost_share_pct.iloc[2]:.0f}% of warranty spend.")
 
@@ -58,7 +58,7 @@ for dtc in ["P2201", "P0263", "P2463"]:
     ax.plot(rate.index, rate[dtc], label=dtc)
 ax.legend(); ax.set_ylabel("Events / 1,000 vehicles / month")
 ax.set_title("Monthly fault rate: seasonality vs durability rise")
-fig.tight_layout(); fig.savefig("output/monthly_rates.png"); plt.close(fig)
+fig.tight_layout(); fig.savefig("output/monthly_rates.png"); fig.savefig("output/monthly_rates.svg"); plt.close(fig)
 
 # 3) Cohort x mileage: injector drift -----------------------------------------
 inj = events[events.dtc.isin(["P0263", "P0266", "P0269"])].copy()
@@ -73,7 +73,7 @@ fig, ax = plt.subplots(figsize=(8, 4.2))
 cohort_rate.T.plot(ax=ax, marker="o")
 ax.set_ylabel("Injector-drift events / 1,000 vehicles (cumulative in band)")
 ax.set_title("Injector drift by build cohort and mileage band")
-fig.tight_layout(); fig.savefig("output/injector_cohort_mileage.png"); plt.close(fig)
+fig.tight_layout(); fig.savefig("output/injector_cohort_mileage.png"); fig.savefig("output/injector_cohort_mileage.svg"); plt.close(fig)
 r23 = cohort_rate.loc[2023, "120-180k"]; r_other = cohort_rate.drop(index=2023)["120-180k"].mean()
 findings.append(f"2023 cohort injector drift at 120-180k mi: {r23:.0f}/1,000 vs {r_other:.0f}/1,000 other cohorts "
                 f"({r23/r_other:.1f}x) -> cohort-specific durability issue, not fleet-wide wear-out.")

@@ -27,6 +27,11 @@ you fix the root fault.
 - DPF P2463: **499/1,000 idle-heavy vs 193/1,000 long-haul** → regen strategy / duty cycle
 - Aftertreatment faults derate **55%** of the time vs ~25% fuel injection → prioritize by derate-weighted cost
 
+## Charts
+![Injector drift by cohort and mileage](output/injector_cohort_mileage.svg)
+![Pareto by warranty cost](output/pareto_cost.svg)
+![Monthly fault rates](output/monthly_rates.svg)
+
 ## Run it
 ```bash
 pip install pandas numpy matplotlib
